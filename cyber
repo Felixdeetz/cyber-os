@@ -1,0 +1,167 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+launch_app() {
+  am start -n "$1" 2>/dev/null \
+  || monkey -p "${1%%/*}" -c android.intent.category.LAUNCHER 1
+}
+
+while true; do
+  clear
+  echo "==================================="
+  echo "        ⚡ CYBER OS v8 PRO"
+  echo "==================================="
+  echo "1) AI Hub"
+  echo "2) App Hub"
+  echo "3) Game Hub"
+  echo "4) File Manager"
+  echo "5) System Tools"
+  echo "6) Search App"
+  echo "7) Shell"
+  echo "8) Exit"
+  echo "==================================="
+  read -p "Select: " main
+
+  case "$main" in
+
+  1)
+    clear
+    echo "========== AI HUB =========="
+    echo "1) Open AI Chat"
+    echo "2) Back"
+    read -p "Select: " aiopt
+
+    case "$aiopt" in
+      1) ai ;;
+    esac
+    ;;
+
+  2)
+    while true; do
+      clear
+      echo "========== APP HUB =========="
+      echo "1) WhatsApp"
+      echo "2) Instagram"
+      echo "3) Browser"
+      echo "4) Calculator"
+      echo "5) Phone"
+      echo "6) Contacts"
+      echo "7) Back"
+      echo "============================="
+      read -p "Select: " app
+
+      case "$app" in
+
+        1)
+          launch_app "com.whatsapp/com.whatsapp.HomeActivity"
+          ;;
+
+        2)
+          launch_app "com.instagram.android/.activity.MainTabActivity"
+          ;;
+
+        3)
+          termux-open-url "https://google.com"
+          ;;
+
+        4)
+          am start -n com.android.calculator2/.Calculator 2>/dev/null \
+          || am start -n com.sec.android.app.popupcalculator/.Calculator 2>/dev/null \
+          || am start -n com.miui.calculator/.cal.CalculatorActivity
+          ;;
+
+        5)
+          am start -a android.intent.action.DIAL
+          ;;
+
+        6)
+          am start -a android.intent.action.VIEW content://contacts/people/
+          ;;
+
+        7)
+          break
+          ;;
+
+      esac
+    done
+    ;;
+
+  3)
+    while true; do
+      clear
+      echo "========== GAME HUB =========="
+      echo "1) Your Game"
+      echo "2) Back"
+      echo "=============================="
+      read -p "Select: " game
+
+      case "$game" in
+
+        1)
+          launch_app "com.arkgames.ggplay.tlonglobal/.MainActivity"
+          ;;
+
+        2)
+          break
+          ;;
+
+      esac
+    done
+    ;;
+
+  4)
+    while true; do
+      clear
+      echo "========== FILE MANAGER =========="
+      pwd
+      echo "----------------------------------"
+      ls
+      echo "----------------------------------"
+      echo "Commands:"
+      echo "cd <folder>"
+      echo "back"
+      echo "exit"
+      echo "----------------------------------"
+
+      read -p "> " cmd
+
+      case "$cmd" in
+        exit) break ;;
+        back) cd .. ;;
+        cd\ *) cd "${cmd#cd }" 2>/dev/null ;;
+      esac
+    done
+    ;;
+
+  5)
+    clear
+    echo "========== SYSTEM TOOLS =========="
+    uname -a
+    echo ""
+    df -h
+    echo ""
+    free -h
+    echo ""
+    read -p "Press enter..."
+    ;;
+
+  6)
+    clear
+    echo "========== SEARCH APP =========="
+    read -p "Enter package/activity: " pkg
+
+    am start -n "$pkg" 2>/dev/null \
+    || monkey -p "$pkg" -c android.intent.category.LAUNCHER 1
+
+    read -p "Press enter..."
+    ;;
+
+  7)
+    bash
+    ;;
+
+  8)
+    exit
+    ;;
+
+  esac
+done

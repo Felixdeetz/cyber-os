@@ -1,0 +1,32 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+KEY_FILE="$HOME/.ai_key"
+
+if [ ! -f "$KEY_FILE" ]; then
+  echo "Missing AI key"
+  exit 1
+fi
+
+API_KEY=$(tr -d '\n' < "$KEY_FILE")
+
+echo "CYBER AI READY"
+echo "Type 'exit' to quit"
+
+while true; do
+  echo ""
+  read -p "You: " prompt
+
+  [ "$prompt" = "exit" ] && break
+
+  response=$(curl -s https://openrouter.ai/api/v1/chat/completions \
+    -H "Authorization: Bearer $API_KEY" \
+    -H "Content-Type: application/json" \
+    -H "HTTP-Referer: http://localhost" \
+    -H "X-Title: CyberAI" \
+    -d "{
+      \"model\": \"openai/gpt-3.5-turbo\",
+      \"messages\": [{\"role\":\"user\",\"content\":\"$prompt\"}]
+    }")
+
+  echo "$response" | jq -r '.choices[0].message.content // .error.message // "No response"'
+done
