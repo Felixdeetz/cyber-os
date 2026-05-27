@@ -1,4 +1,4 @@
-CYBER OS v8 Pro
+CYBER OS v1 Pro
 
 Advanced Termux launcher system with AI, app launching, and game hub.
 
